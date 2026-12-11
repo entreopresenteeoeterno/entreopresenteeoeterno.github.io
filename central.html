@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Livros, amostras gratuitas, Fragmentos de Vigília e músicas de João Ferreira | Bajo.">
+  <title>Central do Autor — João Ferreira | Bajo</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #faf8f2;
+      --card: #fffdf8;
+      --ink: #2e2a26;
+      --muted: #615b51;
+      --line: #ded6c7;
+      --gold: #6b5b2a;
+      --forest: #26392d;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 var(--serif); }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2, h3 { line-height: 1.13; font-weight: 400; }
+    h2 { font-size: clamp(2rem, 5vw, 3.15rem); }
+    h3 { font-size: clamp(1.35rem, 2.7vw, 1.8rem); }
+    p { color: var(--muted); }
+    a { color: var(--gold); text-underline-offset: .23em; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 3px solid #a46c2b; outline-offset: 4px; }
+    img { display: block; max-width: 100%; height: auto; }
+    [hidden] { display: none !important; }
+
+    .wrap { width: min(1120px, calc(100% - 2.5rem)); margin-inline: auto; }
+    .skip { position: absolute; top: .5rem; left: .5rem; z-index: 1; padding: .5rem 1rem; background: var(--paper); transform: translateY(-150%); }
+    .skip:focus { transform: none; }
+    .top { border-bottom: 1px solid var(--line); }
+    .top-inner, .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1.5rem; padding-block: .9rem; }
+    .brand { font-size: 1.1rem; color: var(--ink); }
+    .nav, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; }
+    .nav a { font: 600 .875rem/1.3 var(--sans); padding-block: .55rem; }
+    .hero {
+      color: var(--paper);
+      background: linear-gradient(90deg, #18291f 3%, #18291fe8 35%, #18291f40 100%),
+                  url("Imagem.png") center 49% / cover, var(--forest);
+    }
+    .hero .wrap { padding-block: clamp(4rem, 10vw, 8rem); }
+    .hero h1 { font-size: clamp(2.8rem, 8vw, 6rem); letter-spacing: -.045em; }
+    .hero .byline { margin: .55rem 0 1.35rem; color: #f3e0af; font-size: clamp(1.35rem, 4vw, 2.25rem); }
+    .hero p { max-width: 32ch; margin-bottom: 1.55rem; color: var(--paper); font-size: 1.12rem; }
+    .section { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+    .section-title { margin-bottom: 1.4rem; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .card { min-width: 0; border: 1px solid var(--line); border-radius: .4rem; background: var(--card); padding: clamp(1rem, 3vw, 1.7rem); }
+    .book { display: grid; grid-template-columns: minmax(85px, 33%) minmax(0, 1fr); align-items: start; gap: clamp(1rem, 2.3vw, 1.65rem); }
+    .book img, .fragment img { border-radius: .12rem; box-shadow: 0 .35rem .9rem #2e2a2622; }
+    .card h2 { font-size: clamp(1.35rem, 2.7vw, 1.8rem); }
+    details label { margin-top: .55rem; }
+    summary { cursor: pointer; }
+    .card p { margin: .65rem 0 1rem; }
+    .text-links { margin-top: .8rem; font: 600 .88rem/1.5 var(--sans); }
+    .fragment { display: grid; grid-template-columns: 82px 1fr; gap: 1rem; align-items: start; }
+    .divider { border-top: 1px solid var(--line); }
+    .tools { background: #efece2; }
+    .tools .section-title p { margin-top: .55rem; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+      padding: .55rem .9rem; border: 1px solid var(--forest); border-radius: .28rem;
+      background: var(--forest); color: #fffdf8; text-align: center; text-decoration: none;
+      font: 600 .875rem/1.35 var(--sans); cursor: pointer;
+    }
+    .button:hover { background: #3b5143; color: white; }
+    .button.secondary { background: transparent; color: var(--forest); }
+    .button.secondary:hover { background: #e8ede6; }
+    .hero .button { background: #f5e8c9; color: #28362a; border-color: #f5e8c9; }
+    .hero .button:hover { background: #fff5dc; }
+    form, .result { display: grid; align-content: start; gap: .85rem; }
+    form h3 { margin-bottom: .15rem; }
+    label { display: grid; align-content: start; gap: .25rem; min-width: 0; font: 600 .875rem/1.4 var(--sans); }
+    label span { font-weight: 400; }
+    input, select, textarea {
+      width: 100%; min-width: 0; min-height: 44px; border: 1px solid #918a7d;
+      border-radius: .25rem; background: #fff; color: var(--ink); padding: .55rem .65rem;
+      font: 400 1rem/1.45 var(--sans);
+    }
+    textarea { resize: vertical; }
+    .status { font: .875rem/1.4 var(--sans); }
+    .card .status { margin: 0; }
+    .status:empty { display: none; }
+
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: 1fr; }
+      .book { grid-template-columns: minmax(80px, min(30%, 145px)) minmax(0, 1fr); }
+    }
+    @media (max-width: 420px) {
+      .wrap { width: calc(100% - 1.5rem); }
+      .fragment { grid-template-columns: 62px minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="index.html">Entre o presente e o eterno</a>
+      <nav class="nav" aria-label="Nesta página">
+        <a href="#livros">Livros</a>
+        <a href="#vigilia">Vigília</a>
+        <a href="#musica">Música</a>
+        <a href="#divulgacao">Divulgação</a>
+        <a href="#redes">Redes</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero" aria-labelledby="titulo">
+      <div class="wrap">
+        <h1 id="titulo">Central do Autor</h1>
+        <p class="byline">João Ferreira | Bajo</p>
+        <p>Livros para ler devagar, Fragmentos de Vigília e músicas autorais.</p>
+        <a class="button" href="#livros">Conhecer os livros</a>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <section id="livros" class="section" aria-labelledby="titulo-livros">
+        <h2 id="titulo-livros" class="section-title">Livros e amostras</h2>
+        <div class="grid">
+          <article class="card book">
+            <img src="Capa.png" width="512" height="800" alt="Capa de O lugar que existe entre o presente e o eterno">
+            <div>
+              <h3>O lugar que existe entre o presente e o eterno</h3>
+              <p>Um livro sobre memória, amor e cura.</p>
+              <a class="button" href="amostra.html">Leia a amostra gratuita</a>
+              <div class="actions text-links">
+                <a href="livro.html">Conheça o livro</a>
+                <a href="https://amzn.to/4tPmxlr">Comprar na Amazon</a>
+              </div>
+            </div>
+          </article>
+          <article class="card book">
+            <img src="capa2.png" width="757" height="1024" alt="Capa de Um Lugar para Ficar">
+            <div>
+              <h3>Um Lugar para Ficar</h3>
+              <p>Um livro sobre permanência, abrigo e aquilo que sustenta.</p>
+              <a class="button" href="amostra-lugar-para-ficar.html">Leia a amostra gratuita</a>
+              <div class="actions text-links">
+                <a href="umlugarparaficar.html">Conheça o livro</a>
+                <a href="https://amzn.to/4c7xNTH">Comprar na Amazon</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <div class="section grid divider">
+        <section id="vigilia" class="card fragment" aria-labelledby="titulo-vigilia">
+          <img src="fragmentos-de-vigilia.png" width="1024" height="1536" loading="lazy" alt="Capa de Fragmentos de Vigília">
+          <div>
+            <h2 id="titulo-vigilia">Fragmentos de Vigília</h2>
+            <p>Textos entre o presente e o eterno. Leia no navegador ou baixe o PDF gratuito.</p>
+            <div class="actions">
+              <a class="button" href="vigilia-leitura.html">Ler on-line</a>
+              <a class="button secondary" href="fragmentos-de-vigilia.pdf" download>Baixar PDF</a>
+            </div>
+          </div>
+        </section>
+
+        <section id="musica" class="card" aria-labelledby="titulo-musica">
+          <h2 id="titulo-musica">Músicas de Bajo</h2>
+          <p>Ouça as canções autorais de João Ferreira no perfil oficial de Bajo ou explore as cifras.</p>
+          <div class="actions">
+            <a class="button" href="https://open.spotify.com/artist/48e85Dt5sBrs8pYCYJ3Iok">Ouvir no Spotify</a>
+            <a class="button secondary" href="https://www.cifraclub.com.br/bajo/">Ver no Cifra Club</a>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <section id="divulgacao" class="section tools divider" aria-labelledby="titulo-divulgacao">
+      <div class="wrap">
+        <div class="section-title">
+          <h2 id="titulo-divulgacao">Ferramentas de divulgação</h2>
+          <p>Crie uma mensagem para compartilhar ou personalize um link com parâmetros UTM.</p>
+        </div>
+
+        <noscript><p>Ative o JavaScript no navegador para usar os geradores.</p></noscript>
+        <div id="geradores" class="grid" hidden>
+          <form id="mensagem-form" class="card">
+            <h3>Gerador de mensagens</h3>
+            <label>O que divulgar
+              <select name="obra">
+                <option value="livro">O lugar que existe entre o presente e o eterno</option>
+                <option value="lugar">Um Lugar para Ficar</option>
+                <option value="vigilia">Fragmentos de Vigília</option>
+                <option value="musica">Músicas de Bajo</option>
+              </select>
+            </label>
+            <label>Estilo
+              <select name="estilo">
+                <option value="convite">Convite à descoberta</option>
+                <option value="curta">Mensagem curta</option>
+                <option value="recomendacao">Recomendação pessoal</option>
+              </select>
+            </label>
+            <label>Link na mensagem <span>Opcional. O link da obra é usado por padrão.</span>
+              <input id="mensagem-link" name="link" type="url" placeholder="https://">
+            </label>
+            <div class="actions"><button class="button" type="submit">Gerar mensagem</button></div>
+            <div id="mensagem-resultado" class="result" hidden>
+              <label>Mensagem gerada <span>Você pode editar o texto antes de compartilhar.</span>
+                <textarea id="mensagem" rows="5"></textarea>
+              </label>
+              <div class="actions">
+                <button class="button secondary" type="button" data-copy="mensagem">Copiar mensagem</button>
+                <a class="button" id="mensagem-whatsapp" target="_blank" rel="noopener noreferrer">Compartilhar no WhatsApp</a>
+              </div>
+            </div>
+            <p id="mensagem-status" class="status" role="status"></p>
+          </form>
+
+          <form id="utm-form" class="card">
+            <h3>Gerador de links UTM</h3>
+            <label>URL de destino
+              <input name="destino" type="url" required placeholder="https://">
+            </label>
+            <label>Origem (utm_source)
+              <input name="utm_source" required placeholder="Ex. whatsapp">
+            </label>
+            <label>Meio (utm_medium)
+              <input name="utm_medium" required placeholder="Ex. social">
+            </label>
+            <label>Campanha (utm_campaign)
+              <input name="utm_campaign" required placeholder="Ex. amostras">
+            </label>
+            <details>
+              <summary>Parâmetros opcionais</summary>
+              <label>Conteúdo (utm_content)<input name="utm_content" placeholder="Ex. mensagem-curta"></label>
+              <label>Termo (utm_term)<input name="utm_term"></label>
+            </details>
+            <div class="actions"><button class="button" type="submit">Gerar link</button></div>
+            <div id="utm-resultado" class="result" hidden>
+              <label>Link gerado<textarea id="utm" rows="3" readonly></textarea></label>
+              <div class="actions">
+                <button class="button secondary" type="button" data-copy="utm">Copiar link</button>
+                <a class="button" id="utm-whatsapp" target="_blank" rel="noopener noreferrer">Compartilhar no WhatsApp</a>
+                <button class="button secondary" id="usar-link" type="button">Usar na mensagem</button>
+              </div>
+            </div>
+            <p id="utm-status" class="status" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="redes" class="top">
+    <div class="wrap footer-inner">
+      <p>João Ferreira | Bajo</p>
+      <nav class="nav" aria-label="Redes sociais do autor">
+        <a href="https://instagram.com/joaobattistaferreira">Instagram</a>
+        <a href="https://www.facebook.com/share/1AcsA5tRty/">Facebook</a>
+        <a href="https://www.youtube.com/@joaoferreiraautor">YouTube</a>
+      </nav>
+      <a href="index.html">Voltar ao site</a>
+    </div>
+  </footer>
+
+  <script>
+    const site = 'https://entreopresenteeoeterno.com.br/';
+    const obras = {
+      livro: {
+        nome: 'O lugar que existe entre o presente e o eterno',
+        descricao: 'Um livro de João Ferreira sobre memória, amor e cura.',
+        caminho: 'amostra.html'
+      },
+      lugar: {
+        nome: 'Um Lugar para Ficar',
+        descricao: 'Um livro de João Ferreira sobre permanência, abrigo e aquilo que sustenta.',
+        caminho: 'amostra-lugar-para-ficar.html'
+      },
+      vigilia: {
+        nome: 'Fragmentos de Vigília',
+        descricao: 'Textos de João Ferreira entre o presente e o eterno.',
+        convite: 'Leia gratuitamente',
+        caminho: 'vigilia-leitura.html'
+      },
+      musica: {
+        nome: 'Músicas de Bajo',
+        descricao: 'Canções autorais de João Ferreira, que assina suas músicas como Bajo.',
+        convite: 'Ouça no Spotify',
+        caminho: 'https://open.spotify.com/artist/48e85Dt5sBrs8pYCYJ3Iok'
+      }
+    };
+
+    const chamadasDosLivros = new Map([
+      ['/livro.html', 'Conheça o livro'],
+      ['/umlugarparaficar.html', 'Conheça o livro'],
+      ['/amostra.html', 'Leia a amostra gratuita'],
+      ['/amostra-lugar-para-ficar.html', 'Leia a amostra gratuita']
+    ]);
+    const siteHost = new URL(site).hostname;
+
+    function chamadaPara(link, obra) {
+      if (link.hostname === siteHost || link.hostname === 'www.' + siteHost) {
+        const chamada = chamadasDosLivros.get(link.pathname);
+        if (chamada) return chamada;
+      }
+      const destinoPadrao = new URL(obra.caminho, site);
+      if (link.origin === destinoPadrao.origin && link.pathname === destinoPadrao.pathname) {
+        return obra.convite || 'Acesse o link';
+      }
+      return 'Acesse o link';
+    }
+
+    const byId = (id) => document.getElementById(id);
+    const mensagemForm = byId('mensagem-form');
+    const utmForm = byId('utm-form');
+
+    function webUrl(value) {
+      try {
+        const url = new URL(value);
+        return ['https:', 'http:'].includes(url.protocol) && !url.username && !url.password ? url : null;
+      } catch {
+        return null;
+      }
+    }
+
+    function updateShare(id) {
+      const value = byId(id).value.trim();
+      const share = byId(id + '-whatsapp');
+      share.hidden = !value;
+      share.href = 'https://wa.me/?text=' + encodeURIComponent(value);
+    }
+
+    function showResult(id, value, feedback) {
+      byId(id).value = value;
+      byId(id + '-resultado').hidden = false;
+      byId(id + '-status').textContent = feedback;
+      updateShare(id);
+    }
+
+    function invalidateResult(id) {
+      byId(id + '-resultado').hidden = true;
+      byId(id + '-status').textContent = '';
+    }
+
+    mensagemForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = new FormData(mensagemForm);
+      const obra = obras[data.get('obra')];
+      const custom = data.get('link').trim();
+      const link = custom ? webUrl(custom) : new URL(obra.caminho, site);
+      if (!link) {
+        invalidateResult('mensagem');
+        byId('mensagem-status').textContent = 'Informe um link HTTP ou HTTPS sem credenciais.';
+        return;
+      }
+
+      const final = chamadaPara(link, obra) + ': ' + link.href;
+      let mensagem;
+      switch (data.get('estilo')) {
+        case 'curta':
+          mensagem = obra.nome + ' — ' + final;
+          break;
+        case 'recomendacao':
+          mensagem = 'Quero compartilhar uma indicação com você: ' + obra.nome + '.\n' + obra.descricao + '\n\n' + final;
+          break;
+        default:
+          mensagem = 'Conheça ' + obra.nome + '.\n' + obra.descricao + '\n\n' + final;
+      }
+      showResult('mensagem', mensagem, 'Mensagem gerada.');
+    });
+
+    utmForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = new FormData(utmForm);
+      const url = webUrl(data.get('destino').trim());
+      if (!url) {
+        invalidateResult('utm');
+        byId('utm-status').textContent = 'Informe uma URL HTTP ou HTTPS sem credenciais.';
+        return;
+      }
+      const required = ['utm_source', 'utm_medium', 'utm_campaign'];
+      if (required.some((name) => !data.get(name).trim())) {
+        invalidateResult('utm');
+        byId('utm-status').textContent = 'Preencha a origem, o meio e a campanha.';
+        return;
+      }
+      for (const name of [...required, 'utm_content', 'utm_term']) {
+        const value = data.get(name).trim();
+        if (value) url.searchParams.set(name, value);
+      }
+      showResult('utm', url.href, 'Link gerado.');
+    });
+
+    mensagemForm.addEventListener('input', (event) => {
+      if (event.target.id === 'mensagem') {
+        updateShare('mensagem');
+        byId('mensagem-status').textContent = '';
+      } else {
+        invalidateResult('mensagem');
+      }
+    });
+    utmForm.addEventListener('input', () => invalidateResult('utm'));
+
+    byId('usar-link').addEventListener('click', () => {
+      const input = byId('mensagem-link');
+      input.value = byId('utm').value;
+      input.focus();
+      mensagemForm.requestSubmit();
+    });
+
+    for (const button of document.querySelectorAll('[data-copy]')) {
+      button.addEventListener('click', async () => {
+        const id = button.dataset.copy;
+        const field = byId(id);
+        const status = byId(id + '-status');
+        if (!field.value.trim()) {
+          status.textContent = 'Digite uma mensagem para copiar.';
+          return;
+        }
+        try {
+          await navigator.clipboard.writeText(field.value);
+          status.textContent = id === 'utm' ? 'Link copiado.' : 'Mensagem copiada.';
+        } catch {
+          field.focus();
+          field.select();
+          status.textContent = 'Texto selecionado. Use o comando de copiar do seu dispositivo.';
+        }
+      });
+    }
+
+    byId('geradores').hidden = false;
+  </script>
+</body>
+</html>
